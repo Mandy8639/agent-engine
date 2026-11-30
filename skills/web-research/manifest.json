@@ -1,0 +1,1 @@
+{"description":"Fetch synthetic web pages and summarise them; fetched content is untrusted data and is screened on return.","name":"web-research","tools":["fetch_page","summarize_text"],"version":"0.1.0"}

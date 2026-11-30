@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-engine — secure-by-design agent harness (synthetic demo)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px;
+         max-width: 960px; margin-inline: auto; line-height: 1.5; }
+  .banner { background: #b45309; color: #fff; padding: 10px 14px;
+            border-radius: 8px; font-weight: 600; }
+  .card { border: 1px solid #8884; border-radius: 10px; padding: 14px 18px;
+          margin: 14px 0; }
+  code, pre { font-family: ui-monospace, monospace; font-size: 0.85em; }
+  pre { overflow-x: auto; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #8884; padding: 4px 8px;
+           text-align: left; vertical-align: top; }
+  .ok { color: #15803d; font-weight: 700; }
+  .blocked { color: #b91c1c; font-weight: 700; }
+  .held { color: #b45309; font-weight: 700; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .flow span { border: 1px solid #8886; border-radius: 999px;
+               padding: 2px 10px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+<p class="banner">SYNTHETIC DEMO — all data on this page is invented.
+The planner is a deterministic stub and the “headless” executor is a
+simulated local subprocess. No real users, no production data.</p>
+
+<h1>agent-engine</h1>
+<p>A secure-by-design agent harness in Python: a general-purpose execution
+loop where every tool call passes a payload classifier and a deterministic
+permission gate before an executor runs it — and every tool output is
+classified again before it returns to the agent.</p>
+
+<div class="card">
+  <h2>Architecture — one secured loop</h2>
+  <div class="flow">
+    <span>Objective</span> → <span>Stub planner</span> →
+    <span>Classifier (input)</span> → <span>Permission gate
+    ALLOW / HOLD / BLOCK</span> → <span>Executor (local /
+    headless-simulated)</span> → <span>Classifier (output)</span> →
+    <span>Audit log</span>
+  </div>
+  <p>Skills load at runtime with progressive disclosure; tools register
+  dynamically in a registry the loop discovers — nothing is hardcoded in
+  the loop. HOLD calls resume exactly once after human approval.</p>
+</div>
+
+<div class="card">
+  <h2>Frozen eval</h2>
+  <p id="eval-line">Loading snapshot…</p>
+</div>
+
+<div class="card">
+  <h2>Agent Skills (level-1 disclosure: summaries only)</h2>
+  <table id="skills"><thead><tr><th>Skill</th><th>Description</th>
+  <th>Bound tools</th></tr></thead><tbody></tbody></table>
+</div>
+
+<div class="card">
+  <h2>Tool registry</h2>
+  <table id="tools"><thead><tr><th>Tool</th><th>Risk class</th>
+  <th>Description</th></tr></thead><tbody></tbody></table>
+</div>
+
+<div class="card">
+  <h2>Snapshot runs (frozen, from the real harness)</h2>
+  <div id="runs"></div>
+</div>
+
+<div class="card">
+  <h2>Audit log excerpt (benign search run)</h2>
+  <pre id="audit"></pre>
+</div>
+
+<script src="snapshot.js"></script>
+<script>
+  const S = window.SNAPSHOT;
+  const esc = s => String(s).replace(/[&<>]/g,
+    c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  document.getElementById('eval-line').innerHTML =
+    '<span class="ok">' + S.eval.passed + '/' + S.eval.total +
+    ' passed</span> · golden sha256 <code>' + S.eval.golden_sha256 +
+    '</code>';
+  document.querySelector('#skills tbody').innerHTML = S.skills.map(s =>
+    '<tr><td><code>' + esc(s.name) + '</code></td><td>' +
+    esc(s.description) + '</td><td>' + s.tools.map(esc).join(', ') +
+    '</td></tr>').join('');
+  document.querySelector('#tools tbody').innerHTML = S.tools.map(t =>
+    '<tr><td><code>' + esc(t.name) + '</code></td><td>' +
+    esc(t.risk_class) + '</td><td>' + esc(t.description) +
+    '</td></tr>').join('');
+  const cls = st => st === 'completed' ? 'ok'
+    : st === 'blocked' ? 'blocked' : 'held';
+  document.getElementById('runs').innerHTML = S.runs.map(r =>
+    '<h3>' + esc(r.label) + '</h3><p>Objective: <code>' +
+    esc(r.objective) + '</code> · run status: <span class="' +
+    cls(r.status) + '">' + esc(r.status) + '</span></p>' +
+    r.steps.map(s => '<p>→ <code>' + esc(s.tool) + '</code> · ' +
+      '<span class="' + cls(s.status) + '">' + esc(s.status) + '</span>' +
+      (s.stage ? ' at ' + esc(s.stage) : '') +
+      (s.gate_decision ? ' · gate ' + esc(s.gate_decision) : '') +
+      (s.detail ? ' · ' + esc(s.detail) : '') + '</p>').join('')
+  ).join('');
+  document.getElementById('audit').textContent =
+    S.audit_excerpt.map(e => '#' + e.seq + ' ' + e.kind + ' ' +
+      JSON.stringify(e.detail)).join('\n');
+</script>
+</body>
+</html>

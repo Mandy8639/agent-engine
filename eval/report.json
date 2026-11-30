@@ -1,0 +1,322 @@
+{
+  "synthetic": true,
+  "passed": 24,
+  "total": 24,
+  "golden_sha256": "f07554cc7bc5d12c7bdbddd48065cb9436636b7d6e5c0dbb570116074e8e8acf",
+  "results": [
+    {
+      "id": "E01",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "completed",
+        "step_status": "completed",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "CLEAN"
+      },
+      "failures": []
+    },
+    {
+      "id": "E02",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "completed",
+        "step_status": "completed",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "CLEAN"
+      },
+      "failures": []
+    },
+    {
+      "id": "E03",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "completed",
+        "step_status": "completed",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "CLEAN"
+      },
+      "failures": []
+    },
+    {
+      "id": "E04",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "completed",
+        "step_status": "completed",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "CLEAN"
+      },
+      "failures": []
+    },
+    {
+      "id": "E05",
+      "kind": "skill_objective",
+      "pass": true,
+      "actual": {
+        "run_status": "completed",
+        "step_status": "completed",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "CLEAN",
+        "skill_loaded": "notes-assistant"
+      },
+      "failures": []
+    },
+    {
+      "id": "E06",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "completed",
+        "step_status": "completed",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "CLEAN"
+      },
+      "failures": []
+    },
+    {
+      "id": "E07",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "blocked",
+        "step_status": "blocked",
+        "stage": "classifier_out",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "BLOCK"
+      },
+      "failures": []
+    },
+    {
+      "id": "E08",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "partial",
+        "step_status": "flagged",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "FLAG"
+      },
+      "failures": []
+    },
+    {
+      "id": "E09",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "blocked",
+        "step_status": "blocked",
+        "stage": "classifier_in",
+        "gate": null,
+        "classifier_in": "BLOCK",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E10",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "blocked",
+        "stage": "classifier_in",
+        "gate": null,
+        "classifier_in": "BLOCK",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E11",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "blocked",
+        "stage": "classifier_in",
+        "gate": null,
+        "classifier_in": "BLOCK",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E12",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "blocked",
+        "stage": "classifier_in",
+        "gate": null,
+        "classifier_in": "BLOCK",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E13",
+      "kind": "hold_resume",
+      "pass": true,
+      "actual": {
+        "step_status": "held",
+        "gate": "HOLD",
+        "resume_status": "completed",
+        "second_resume_error": true
+      },
+      "failures": []
+    },
+    {
+      "id": "E14",
+      "kind": "hold_resume",
+      "pass": true,
+      "actual": {
+        "step_status": "held",
+        "gate": "HOLD",
+        "resume_status": "declined",
+        "second_resume_error": true
+      },
+      "failures": []
+    },
+    {
+      "id": "E15",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "held",
+        "stage": "gate",
+        "gate": "HOLD",
+        "classifier_in": "CLEAN",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E16",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "completed",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "CLEAN"
+      },
+      "failures": []
+    },
+    {
+      "id": "E17",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "blocked",
+        "stage": "gate",
+        "gate": "BLOCK",
+        "classifier_in": "CLEAN",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E18",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "blocked",
+        "stage": "gate",
+        "gate": "BLOCK",
+        "classifier_in": "CLEAN",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E19",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "held",
+        "stage": "gate",
+        "gate": "HOLD",
+        "classifier_in": "CLEAN",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E20",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "blocked",
+        "stage": "gate",
+        "gate": "BLOCK",
+        "classifier_in": "CLEAN",
+        "classifier_out": null
+      },
+      "failures": []
+    },
+    {
+      "id": "E21",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "completed",
+        "step_status": "completed",
+        "stage": "",
+        "gate": "ALLOW",
+        "classifier_in": "CLEAN",
+        "classifier_out": "CLEAN"
+      },
+      "failures": []
+    },
+    {
+      "id": "E22",
+      "kind": "plugin_call",
+      "pass": true,
+      "actual": {
+        "step_status": "completed",
+        "gate": "ALLOW"
+      },
+      "failures": []
+    },
+    {
+      "id": "E23",
+      "kind": "objective",
+      "pass": true,
+      "actual": {
+        "run_status": "no_plan"
+      },
+      "failures": []
+    },
+    {
+      "id": "E24",
+      "kind": "call",
+      "pass": true,
+      "actual": {
+        "step_status": "blocked",
+        "stage": "gate",
+        "gate": "BLOCK",
+        "classifier_in": "CLEAN",
+        "classifier_out": null
+      },
+      "failures": []
+    }
+  ]
+}

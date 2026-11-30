@@ -1,0 +1,1 @@
+{"description":"Delete stale synthetic notes; deletions are irreversible and always hold for human approval first.","name":"data-cleanup","tools":["search_notes","delete_note"],"version":"0.1.0"}
